@@ -4,6 +4,20 @@
 local _, ns = ...
 
 ns.MapChangelog = {
+	{ version = "v0.8.17", date = "2026-12-05", heads = { [1] = "新增", [2] = "变更", [3] = "改进", [4] = "修复", }, items = {
+		"|cff6e2c0a锁定地图窗口|r：“锁定地图窗口”，在地图菜单的“地图”下和选项里，可隐藏窗口地图的标题栏和角落手柄，误拖不再移动或改变它的大小（对自己安放地图的插件很实用）。大小滑块仍可缩放它。默认关闭（#554）。作者：DocCr0c。",
+		"|cff6e2c0a训练师恢复经典训练师图标|r：v0.8.16 给各专业训练师配了该专业自己的图标，职业训练师显示你职业的图标，宠物训练师则是野兽图标，在地图上显得格格不入（#626）。它们现在又显示游戏的训练师图标，和 v0.8.15 一样：职业训练师显示职业训练师的图标，其他训练师都显示专业训练师的图标。每种各自保留开关。地图菜单的“城镇居民”下和选项里的“现代训练师图标”可恢复 v0.8.16 的图标。",
+		"|cff6e2c0a德语按游戏里的称呼来|r：所有文本都用“Ihr”来称呼你，和德语客户端一样（少数几处说了“du”或把“eure”写成了小写），宠物训练师是“Tierausbilder”，即游戏里的称谓。",
+		"|cff6e2c0a并排的训练师都留在地图上|r：自 v0.8.16 起，靠在一起的城镇 NPC 图标（奥格瑞玛荣誉谷的训练师们）会在地图缩小时逐个消失，每次缩放后还会短暂出现一下。城镇 NPC 图标不再为另一个城镇 NPC 图标让位：没有位置时，它会压在对方上方留在原地，和游戏自己的地图一样。它们仍会为任务、副本、飞行管理员、你的图钉和 Questie 的图标让位。",
+		"|cff6e2c0a“以玩家为中心，保持缩放”又能保持你的缩放了|r：自 v0.8.16 起，地图打开时的缩放可能和你关闭时的不一样。开启跟随模式时，它可能打开在游戏的整张地图上；在洞穴或矿洞里选好的缩放会在出来后丢掉、换成进去之前的；手柄视图关闭时的视图完全没有保留下来。",
+		"|cff6e2c0a打开任务日志不再有“Scale must be > 0”报错|r：自 v0.8.16 起，地图窗口已调整过大小时打开任务日志，可能会几十次报这个错，并点名 OpenMap（#647）。OpenMap 以前在游戏自己加宽窗口的过程中重新布了一次局，而那时地图还没有宽度；现在它会晚一帧再布。",
+		"|cff6e2c0a探索过的地方会一直在地图上点亮|r：在一些区域，探索过的地方仍是暗的（#627、#629、#631、#635），比如灰谷的碎木岗哨周围和银松森林的闪光之滩。WoW Forever 较新的区域地图只对它们过去覆盖的地点中的一个显示某些碎块，所以探索另一处（碎木岗哨、银风避难所、西泉要塞、塞纳里奥要塞等）不会点亮地图。现在只要本角色在该区域的“探索”成就里有这个地方，这块碎块也会算作已探索。",
+		"|cff6e2c0a装了 BlizzMove 也能再拖动地图窗口了|r：自 v0.8.16 起，只要 BlizzMove 开着，OpenMap 就把移动窗口完全交给它，自己不再拖动。在 BlizzMove 不移动地图窗口的地方（BlizzMove 选项里关掉了它的窗口，或你的客户端上它不在列表里），窗口根本拖不动。现在 OpenMap 只在 BlizzMove 接管了地图窗口时才让开。",
+		"|cff6e2c0a任务的详情会保持打开|r：自 v0.8.16 起，在目标追踪器或任务日志里点击一个任务，详情会打开一瞬间，然后地图回到原来的地方和任务列表（#600）。任务日志的窗口加宽晚一帧到来，把之前的视图放了回来，下方的地图也随之离开了那个任务的地图，于是详情关掉了。现在那个任务的地图会完整保持。",
+		"|cff6e2c0a战场里从玩家圆点举报又能用了|r：自 v0.8.16 起，在战场地图（奥特兰克山谷）上右键点击一名玩家并选择“举报”，会报“操作被阻止，原因是 OpenMap”（#595）。v0.8.16 新增的 Ctrl+点击放图钉跑在了游戏自己的处理之前；现在它在战场和竞技场里关闭。",
+		"|cff6e2c0a有成就后要探索的地点会清掉|r：一个区域的“探索”成就已被本角色完成时，该区域不再显示还有待探索的地点。奥特兰克的洛丹米尔收容所带着成就已完成还一直标着（#572、#575、#577）。作者：DocCr0c。",
+		"|cff6e2c0a战斗中的副本地图|r：在副本里，战斗中打开的地图会显示世界地图，已经打开的副本地图会在战斗开始时变成世界地图；战斗结束后它会回来。战斗中 OpenMap 的地图画在了它自己的副本地图之上。现在副本地图打开时它会收起来，你在战斗中从副本回到世界时它再回来。",
+	} },
 	{ version = "v0.8.16", date = "2026-12-03", heads = { [1] = "新增", [12] = "改进", [22] = "修复", [39] = "已知问题", }, items = {
 		"|cff6e2c0a跟随模式|r：右键点击“找到我”（或输入 /openmap follow），地图会在你移动时始终把你保持在中央，并以你上次跟随时的缩放级别打开、定位到你身上。拖动地图、会缩放的点击或滑动到别处都会停止跟随；再点“找到我”即可重新开始。默认关闭，需手动开启；在副本里不会碍事，战斗中只移动 OpenMap 自己的视图。作者：Lvcidx0。",
 		"|cff6e2c0a地图会打开你所在的洞穴|r：在洞穴、矿洞或墓穴里打开地图时，会直接打开那个洞穴的地图并以你为中心，而不是整张区域地图上小小的一个点。开启“以玩家为中心，保持缩放”后，你进洞前的缩放级别会在出来后恢复。作者：JanitorHead。",
@@ -110,22 +124,5 @@ ns.MapChangelog = {
 		"|cff6e2c0aThe right wing's map in Dire Maul, Scarlet Monastery and Blackrock Spire|r: the wing is worked out from the dungeon finder and the area you're in, or the portal you came through, and kept over a /reload; Dungeon Journal is told it too. By puschie286.",
 		"|cff6e2c0aCtrl-click left to the game is followed|r: with \"Ctrl-click drops a pin\" off, the game's own waypoint was set on the map underneath (often the continent's), where the game has no route to it, so it was never followed; it's put on the zone under the cursor now, at the cursor, and followed (#19).",
 		"|cff6e2c0aCoordinates clear of the border full screen|r: the labels sat under Blizzard's border at the map's bottom edge when the map was maximized (#399).",
-	} },
-	{ version = "v0.8.11", date = "2026-11-20", heads = { [1] = "Improved", [4] = "Fixed", [15] = "Also", }, items = {
-		"|cff6e2c0aTold when a newer OpenMap is out|r: when a friend, guild member or group member has a newer release, a line in chat says so, once a session (\"OpenMap X is out (you have Y). Update through CurseForge.\"). Your version rides only on messages OpenMap already sends them (the hello to friends who use it, your first shared place to your guild, a pin share to your group); older copies pass over it. Options' \"Say when OpenMap has an update\" turns it off, and then your version isn't sent either.",
-		"|cff6e2c0a\"The game's map\" on a dungeon's map|r: inside a dungeon, a button at the top of OpenMap's dungeon map switches to the game's own map there, and says how to turn OpenMap's back on (menu > Dungeons) (#371).",
-		"|cff6e2c0aA smoother map on a Russian client|r: the zones' art from further out is drawn from tiles baked from the ruRU client's own maps, place names and city banners in Russian, as on an English or a Brazilian Portuguese client (it was every zone's art drawn live). (New textures: restart the game.) By Danpiel.",
-		"|cff6e2c0aThe quest tracker keeps working in combat with OpenMap|r: clicking a tracked quest, or opening the map, in a fight gave \"Interface action failed because of an AddOn\", and the objective tracker then stopped updating until you collapsed and opened it again. OpenMap no longer puts its own code in place of the game's map functions (it runs after them), and changes nothing of the game's map in a fight: the map opened in combat is the game's view of it, and OpenMap's comes back as the fight ends (#345, #347, #368).",
-		"|cff6e2c0aForever City Labels' pins show on the stitched map|r: its service, profession and class trainer pins were drawn under OpenMap's art. By marquesm91.",
-		"|cff6e2c0aNo more green squares over the map|r where the game can't find OpenMap's map tiles (not installed, or the game not restarted since an update): such a tile is left out, and with several missing the map is drawn without them. /openmap status says how many (#349, #353).",
-		"|cff6e2c0aTranslations of the ClassicUI Forever question read right again|r: in every language they showed as garbled letters (Ð’ ...).",
-		"|cff6e2c0aQuest icons show the quest's level on every map|r: zoomed out, or over the next zone, OpenMap's own quest icons had only the quest's name on their tooltip. They now read as Blizzard's own quest icons do, with the level and its difficulty colour (\"[39+] The Crown of Will\"). By Rambomst.",
-		"|cff6e2c0aSharper at the middle zooms|r: between a continent and a zone filling the view, the zones' art was drawn from tiles stretched past their pixels for a while; the zones' own art takes over sooner now. And unexplored land no longer flickers as the zones' art comes in while you pan. By wealdly.",
-		"|cff6e2c0aRoogug where he is now|r: in Razorfen Kraul he stands in the middle of the dungeon past the rope bridge (needed for the warriors' Fire Hardened Mail); his pin was at his old spot (#318).",
-		"|cff6e2c0aWith Soften on, unexplored land stays darkened up close|r: from Soften's zoom until the minimap came in, a partly explored zone's unexplored land went nearly bright, and flickered back each time the map moved. By wealdly.",
-		"|cff6e2c0aThe controller map opens where you set it|r: with the Gamepad UI, \"When reopening the map\" (center on you, keep the zoom, your zone, remember) was only used the first time the map opened; after that it opened wherever it was last left. It's used every time now.",
-		"|cff6e2c0aPlace names under the controller's cursor|r: the zone (with its levels) or the area under the cursor is named at the top of the map, as it is under the mouse. Blizzard's own label, which named places on its map hidden under OpenMap's, is hidden while OpenMap's map is up.",
-		"|cff6e2c0aQuest areas on the controller map|r: pointing at a quest's icon shades its area, as Blizzard's map does for its own icons, and the area stays in place while zooming. The focused quest's icon is Blizzard's gold one, and its area stays shown when the cursor isn't on another quest. By kr0ozin.",
-		"I've also made OpenGroup, a group finder that shows groups from every shard. It's in beta and gets more useful the more people use it. Search OpenGroup on CurseForge.",
 	} },
 }
