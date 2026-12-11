@@ -16,8 +16,7 @@
 ## AddonCompartmentFunc: OpenMap_OnAddonCompartmentClick
 ## AddonCompartmentFuncOnEnter: OpenMap_OnAddonCompartmentEnter
 ## AddonCompartmentFuncOnLeave: OpenMap_OnAddonCompartmentLeave
-## Version: v0.8.17
-
+## Version: v0.8.18
 ## SavedVariables: OpenMapDB
 ## SavedVariablesPerCharacter: OpenMapCharDB
 ## OptionalDeps: Questie, QuestieDB, Leatrix_Maps, BetterMaps, HighFidelityWorldMap, HiddenMaps, Mapster, Magnify
@@ -68,6 +67,7 @@ Data\Forever\Minimap.lua
 Data\Forever\MinimapLOD.lua
 Data\Forever\Caves.lua
 Data\Forever\CaveMinimap.lua
+Data\Forever\CaveTerrain.lua
 Data\Forever\Gaps.lua
 Data\Forever\Tiles.lua
 Data\Forever\GapFills.lua
