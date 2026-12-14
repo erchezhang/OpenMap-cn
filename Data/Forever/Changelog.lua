@@ -4,6 +4,14 @@
 local _, ns = ...
 
 ns.MapChangelog = {
+	{ version = "v0.8.19", date = "2026-12-13", heads = { [1] = "新增", [2] = "修复", }, items = {
+		"|cff6e2c0a新团队副本的入口上地图了|r：海加尔山诺达希尔旁的海加尔峰，以及海加尔山污染山麓和冬泉谷凯斯利尔湖以南的墓穴深渊（#717，由 D4rd0 报告）。游戏的数据表还没给它们定位：位置来自 Icy Veins 的入口指南。墓穴深渊的第三个入口在黑喉要塞里，在它的最后一个 BOSS 后面。",
+		"|cff6e2c0a鼠标滚轮又能缩放地图了|r（#738）：地图在窗口有大小之前打开时，v0.8.18 把游戏自己的缩放级别留在了原地（#698 的修复），而且一直留到你切换地图为止，所以滚轮不起作用。现在 OpenMap 的缩放级别会晚一帧装上，等窗口有了大小之后。",
+		"|cff6e2c0a任务日志打开或关闭时，地图窗口保持你设定的大小|r，和 v0.8.15 及以前一样。自 v0.8.16 起，窗口会随着任务日志打开而变宽一个日志的宽度，关闭时又缩回去。现在地图在窗口内部、日志旁边给它腾地方。变宽是一个选项，默认关闭：“为任务日志加宽窗口”（地图菜单的“地图”下，和选项里）。",
+		"|cff6e2c0a“查找地点”避开 Leatrix Maps 的按钮|r：开着 Leatrix Maps 时，搜索框位于地图标题栏的左侧，于是它的清除按钮和 Leatrix 的探索区域按钮都能点到了（#719）。作者：lightspeed3m。",
+		"|cff6e2c0a图标不再短暂显示两次|r：一组图标开启时，会盖住别的图标的那些会立刻被理顺，不再等几帧之后（#620）。作者：goldern。",
+		"|cff6e2c0aShortest Path Forever 的目的地图钉留得住了|r：OpenMap 不再把自己的路点图钉压在 Shortest Path Forever 为它的指引借用的路点上——那曾让那个插件藏起它的金色图钉（#702）。作者：morwoen。",
+	} },
 	{ version = "v0.8.18", date = "2026-12-11", heads = { [1] = "新增", [4] = "改进", [5] = "修复", }, items = {
 		"|cff6e2c0a搜索框可以从标题栏上拿下来了|r：地图菜单“地图”下和选项里的“标题栏中的查找地点”，可把“查找地点”从地图标题栏上拿下来——对有些玩家来说，它会盖住任务日志自己的搜索框（#658、#672）。关掉后，它只在你使用它的按键时出现（按键设置 > OpenMap：查找地点），用完就消失。默认开启。",
 		"|cff6e2c0a点击时在任务日志中高亮任务|r：一个默认关闭的选项，在地图菜单的“所有区域的任务”下和选项里。开启后，点击一个任务的图标时，如果该任务还没被追踪，也会同时追踪它，就像游戏自己的任务图标那样，于是它会在任务日志里高亮。这是给只追踪你所在区域任务的插件（Quest Pin）用的：装了这类插件时，大多数图标所属的任务都没被追踪，点击只是把地图移到那里。战斗中它会等战斗结束再执行。作者：Litrico。",
@@ -101,17 +109,5 @@ ns.MapChangelog = {
 		"|cff6e2c0aStormwind sits in Elwynn's map|r: the city's map had no cut, so the blank parchment round it covered Elwynn's painting of the hills about the city, and Elwynn's \"Stormwind\" banner stayed faint under it. It's now cut down to the city, like Orgrimmar and Thunder Bluff: Elwynn's banner is drawn over it from further out, and gives way to the city's own as you close in. By cscoder69.",
 		"|cff6e2c0aNo darkening over Riverglades' sea|r: with unexplored areas darkened, the shade over Riverglades covered its sea too, out to a straight edge. Its land now stops at its coast. By cscoder69.",
 		"|cff6e2c0aFewer straight lines in the darkening|r: with unexplored areas darkened, three of the game's explored-area pieces (in Darkshore, Silverpine Forest and Hillsbrad Foothills) ended their darkening in a straight line across the land. It now fades out there. By cscoder69.",
-	} },
-	{ version = "v0.8.13", date = "2026-11-22", heads = { [1] = "Fixed", [8] = "Improved", [10] = "Known issue", }, items = {
-		"|cff6e2c0aPlaces you've explored show on the map|r: the map read what you'd explored as it was built at login, maybe before the game had sent it, and then only when the game said something new was explored. It reads it again as the map first opens and after you enter a new subzone (#422, #410).",
-		"|cff6e2c0aNo lag zooming with Show places to explore on|r: every zone you'd looked at kept its outlines, thousands of lines laid out again on every frame of each zoom and pan, nine times the map's own. Only the zones in view and a few recent ones keep them now (#411, #413, #419).",
-		"|cff6e2c0aNo stack overflow as the map closes|r with Show places to explore on and Keep warm (#414).",
-		"|cff6e2c0aPlaces to explore count what you've already explored|r: it read the map's own record, which can be from before the game sent your exploring after login; it asks the game now, and again as you explore (#417, #418, the Barrens showed 3 of 25).",
-		"|cff6e2c0aThe map's art ready before it opens, in more cases|r (keep-warm round you, v0.8.12): the art round you is warmed again each time the map closes (closed on another place, the next opening, centred on you, came in cold); in a cave or another small map its zone is warmed (nothing was); and in a big zone its own art comes first, the farther tiles last (they filled the 400 files and left it out). By cscoder69.",
-		"|cff6e2c0aThe map closed in a fight reopens where you left it|r: it reopened on the view from before the fight.",
-		"|cff6e2c0aOpening the map after you've moved is lighter with Show places to explore on|r: only zones where you've explored something since are drawn again, not all of them.",
-		"|cff6e2c0aClose-up map performance|r: with minimap detail on and unexplored areas hidden, the map draws fewer masked fragments and skips the ones outside the view. By benjaminrobinet.",
-		"|cff6e2c0aSupporting OpenMap|r: the foot of What's new's Credits page has a link to copy, for those who'd like to.",
-		"Opening the map in a fight can print \"Interface action failed because of an AddOn\" once a session. It's harmless: the map, the quest log and the tracker all work; only the quest log's controller navigation marks are skipped for that one refresh.",
 	} },
 }
