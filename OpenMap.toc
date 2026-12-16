@@ -16,7 +16,7 @@
 ## AddonCompartmentFunc: OpenMap_OnAddonCompartmentClick
 ## AddonCompartmentFuncOnEnter: OpenMap_OnAddonCompartmentEnter
 ## AddonCompartmentFuncOnLeave: OpenMap_OnAddonCompartmentLeave
-## Version: v0.8.19
+## Version: v0.8.19.1
 ## SavedVariables: OpenMapDB
 ## SavedVariablesPerCharacter: OpenMapCharDB
 ## OptionalDeps: Questie, QuestieDB, Leatrix_Maps, BetterMaps, HighFidelityWorldMap, HiddenMaps, Mapster, Magnify
@@ -90,6 +90,7 @@ Map\WorldMap.lua
 Map\Declutter.lua
 Map\Close.lua
 Map\Extras.lua
+Map\QuestieLayer.lua
 Map\Flights.lua
 Map\Routes.lua
 Map\Explore.lua
