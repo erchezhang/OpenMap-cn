@@ -4,6 +4,10 @@
 local _, ns = ...
 
 ns.MapChangelog = {
+	{ version = "v0.8.19.2", date = "2026-12-16", heads = { [1] = "修复", }, items = {
+		"|cff6e2c0a配合 Questie 的下个版本，OpenMap 不再动 Questie 自己的图标|r（#773，由 Questie 的 Logonz 提出）：它只走 Questie 给地图插件的 API。Questie 的图标会留在平常的地图上。那个版本里，战斗中的地图和手柄地图不会显示它们，直到 Questie 有办法在那里提供它们。你现在用的 Questie 则和以前一样，在每张地图上都显示。",
+		"|cff6e2c0aQuestie 图标可能从小地图上消失|r：在战斗中或用手柄打开过地图之后（#773，由 Logonz 发现）：OpenMap 可能会拿走 Questie 刚在小地图上启用的一枚图标，并让它一直藏着。",
+	} },
 	{ version = "v0.8.19.1", date = "2026-12-16", heads = { [1] = "修复", }, items = {
 		"|cff6e2c0a打开地图不再卡住好几秒|r（#780，由 Syntax555 在矿道地铁里报告，他还自己写了一个修复，#783）：让城镇居民图标避开其他图标时，可能会把远比图标大的东西当成图标，并耗尽内存去计算它覆盖了什么。现在那么大的东西会被排除在外，地图打开时图标的理顺也会少做几次。",
 		"|cff6e2c0aQuestie 的图标在它的下个版本里还能继续用|r（#773，用的是 Logonz 为地图插件内置到 Questie 里的 API）：Questie 将把它的全部地图图标画在同一个共享图层上，OpenMap 原来摆放它们的方式跟不上。现在 OpenMap 会请 Questie 把它们摆到拼接地图上，邻近区域的也一样，并且在战斗中和手柄地图上仍会显示它们。你现在用的 Questie 不会有任何变化。",
@@ -85,9 +89,5 @@ ns.MapChangelog = {
 		"|cff6e2c0a搜索能找到矿道地铁|r：在它从暴风城进入的入口处，数据来自游戏自己的表格（#131）。",
 		"|cff6e2c0a副本地图上羽毛笔的墨水和粗细|r：在副本画笔的工具栏上选择，与世界地图的羽毛笔共享（#333）。",
 		"在任务追踪器重绘时，仍可能出现一则点名 OpenMap 的警告，升级时最常见（“GetAuraDataByIndex(): Auras cannot be accessed when secret while tainted by 'OpenMap'”，#531）。它只是一条消息。修复办法——让拼接地图用它自己独立的框架——计划在 v0.9 推出。",
-	} },
-	{ version = "v0.8.15", date = "2026-11-29", heads = { [1] = "Fixed", }, items = {
-		"|cff6e2c0aNo \"action blocked\" from opening the map or the quest log in a fight|r: since v0.8.14, opening the world map or the quest log in combat gave \"Interface action failed because of an AddOn\" (SetPassThroughButtons, or SetPropagateMouseClicks), blaming OpenMap (#516, #528, #536). The map's icons wait for the fight to end again to set which mouse buttons pass through them, as up to v0.8.13. This isn't set up in a battleground or arena, so Report AFK from a group member's dot stays the game's (#472). If you came in from the world and Report AFK is blocked there, OpenMap says so once in chat: a /reload in the battleground fixes it.",
-		"|cff6e2c0aThe search box on the map's title bar can be seen|r: \"Find a place\" was drawn under the window's title bar, with the quest log open or closed. It's over the title bar now, left of the window's buttons.",
 	} },
 }
